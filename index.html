@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portal</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+--primary-blue: #1976d2;
+--dark-blue: #1565c0;
+--light-blue: #e3f2fd;
+--accent-blue: #42a5f5;
+--text-dark: #333;
+--text-light: #666;
+--white: #ffffff;
+--border-radius: 12px;
+--shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+--transition: all 0.3s ease;
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 20px;
+}
+
+.container {
+background: var(--white);
+border-radius: var(--border-radius);
+width: 100%;
+max-width: 1000px;
+box-shadow: var(--shadow);
+overflow: hidden;
+display: none;
+animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.active {
+display: block;
+}
+
+/* Login & Signup Styles */
+#loginPage, #signupPage {
+max-width: 450px;
+padding: 40px;
+text-align: center;
+}
+
+.logo {
+margin-bottom: 30px;
+}
+
+.logo i {
+font-size: 48px;
+color: var(--primary-blue);
+margin-bottom: 10px;
+}
+
+.logo h1 {
+color: var(--primary-blue);
+font-size: 28px;
+font-weight: 600;
+}
+
+.form-group {
+margin-bottom: 20px;
+text-align: left;
+}
+
+.form-group label {
+display: block;
+margin-bottom: 8px;
+font-weight: 500;
+color: var(--text-dark);
+}
+
+.form-control {
+width: 100%;
+padding: 12px 15px;
+border: 1px solid #ddd;
+border-radius: 8px;
+font-size: 16px;
+transition: var(--transition);
+}
+
+.form-control:focus {
+border-color: var(--accent-blue);
+box-shadow: 0 0 0 2px rgba(66, 165, 245, 0.2);
+outline: none;
+}
+
+.btn {
+display: block;
+width: 100%;
+padding: 14px;
+background: var(--primary-blue);
+color: var(--white);
+border: none;
+border-radius: 8px;
+font-size: 16px;
+font-weight: 600;
+cursor: pointer;
+transition: var(--transition);
+margin-top: 10px;
+}
+
+.btn:hover {
+background: var(--dark-blue);
+transform: translateY(-2px);
+box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.link-text {
+margin-top: 25px;
+font-size: 15px;
+color: var(--text-light);
+}
+
+.link-text a {
+color: var(--primary-blue);
+text-decoration: none;
+font-weight: 500;
+}
+
+.link-text a:hover {
+text-decoration: underline;
+}
+
+/* Dashboard Styles */
+.dashboard {
+display: flex;
+min-height: 600px;
+}
+
+.sidebar {
+width: 260px;
+background: var(--primary-blue);
+color: var(--white);
+padding: 25px 0;
+display: flex;
+flex-direction: column;
+}
+
+.user-info {
+padding: 0 25px 25px;
+border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+margin-bottom: 20px;
+}
+
+.user-info .avatar {
+width: 70px;
+height: 70px;
+border-radius: 50%;
+background: var(--light-blue);
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 0 auto 15px;
+color: var(--primary-blue);
+font-size: 28px;
+}
+
+.user-info h3 {
+font-size: 18px;
+text-align: center;
+margin-bottom: 5px;
+}
+
+.user-info p {
+font-size: 14px;
+text-align: center;
+opacity: 0.8;
+}
+
+.sidebar-nav {
+flex: 1;
+}
+
+.sidebar-nav ul {
+list-style: none;
+padding: 0;
+}
+
+.sidebar-nav li {
+margin: 5px 15px;
+}
+
+.sidebar-nav a {
+display: flex;
+align-items: center;
+color: var(--white);
+text-decoration: none;
+padding: 12px 15px;
+border-radius: 8px;
+transition: var(--transition);
+}
+
+.sidebar-nav a i {
+margin-right: 12px;
+font-size: 18px;
+width: 24px;
+text-align: center;
+}
+
+.sidebar-nav a:hover, .sidebar-nav a.active {
+background: rgba(255, 255, 255, 0.15);
+}
+
+.logout-btn {
+margin: 20px 15px 0;
+background: rgba(255, 255, 255, 0.2);
+color: var(--white);
+border: none;
+padding: 12px;
+border-radius: 8px;
+font-weight: 500;
+cursor: pointer;
+transition: var(--transition);
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.logout-btn i {
+margin-right: 8px;
+}
+
+.logout-btn:hover {
+background: rgba(255, 255, 255, 0.3);
+}
+
+.content {
+flex: 1;
+padding: 30px;
+overflow-y: auto;
+background: var(--light-blue);
+}
+
+.section {
+display: none;
+animation: fadeIn 0.4s ease;
+}
+
+.section.active {
+display: block;
+}
+
+.section-header {
+margin-bottom: 25px;
+}
+
+.section-header h2 {
+color: var(--primary-blue);
+font-size: 24px;
+margin-bottom: 8px;
+}
+
+.section-header p {
+color: var(--text-light);
+}
+
+.card {
+background: var(--white);
+border-radius: var(--border-radius);
+padding: 20px;
+margin-bottom: 20px;
+box-shadow: var(--shadow);
+}
+
+.profile-card {
+display: flex;
+align-items: center;
+padding: 25px;
+}
+
+.profile-avatar {
+width: 100px;
+height: 100px;
+border-radius: 50%;
+background: var(--light-blue);
+display: flex;
+align-items: center;
+justify-content: center;
+margin-right: 25px;
+color: var(--primary-blue);
+font-size: 40px;
+border: 3px solid var(--accent-blue);
+}
+
+.profile-info p {
+margin-bottom: 8px;
+font-size: 16px;
+}
+
+.profile-info b {
+color: var(--primary-blue);
+}
+
+.course-list, .announcement-list, .calendar-list {
+list-style: none;
+}
+
+.course-list li, .announcement-list li, .calendar-list li {
+padding: 15px;
+border-left: 4px solid var(--accent-blue);
+background: var(--white);
+margin-bottom: 12px;
+border-radius: 0 8px 8px 0;
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.course-list li i, .announcement-list li i, .calendar-list li i {
+margin-right: 10px;
+color: var(--primary-blue);
+}
+
+.ledger-card {
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.balance {
+font-size: 28px;
+font-weight: 700;
+color: var(--primary-blue);
+}
+
+.status {
+padding: 8px 16px;
+border-radius: 20px;
+font-weight: 600;
+font-size: 14px;
+}
+
+.status.unpaid {
+background: #ffebee;
+color: #d32f2f;
+}
+
+.status.paid {
+background: #e8f5e9;
+color: #388e3c;
+}
+
+.payment-options {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 15px;
+margin-top: 20px;
+}
+
+.payment-option {
+background: var(--white);
+padding: 20px;
+border-radius: var(--border-radius);
+text-align: center;
+box-shadow: var(--shadow);
+transition: var(--transition);
+cursor: pointer;
+}
+
+.payment-option:hover {
+transform: translateY(-5px);
+box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.payment-option i {
+font-size: 32px;
+color: var(--primary-blue);
+margin-bottom: 15px;
+}
+
+.payment-option h3 {
+margin-bottom: 10px;
+color: var(--primary-blue);
+}
+
+.payment-option .amount {
+font-size: 20px;
+font-weight: 700;
+color: var(--text-dark);
+}
+
+/* NEW: Requirements Section Styles */
+.requirements-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+gap: 20px;
+}
+
+.requirement-card {
+border: 1px solid #ddd;
+border-radius: var(--border-radius);
+padding: 20px;
+background: var(--white);
+transition: var(--transition);
+}
+
+.requirement-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.requirement-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 15px;
+}
+
+.requirement-title {
+font-weight: 600;
+color: var(--primary-blue);
+}
+
+.requirement-status {
+padding: 5px 12px;
+border-radius: 20px;
+font-size: 12px;
+font-weight: 600;
+}
+
+.status-pending {
+background: #fff3e0;
+color: #ef6c00;
+}
+
+.status-complete {
+background: #e8f5e9;
+color: #2e7d32;
+}
+
+.status-overdue {
+background: #ffebee;
+color: #c62828;
+}
+
+.requirement-details {
+margin-bottom: 15px;
+font-size: 14px;
+color: var(--text-light);
+}
+
+.requirement-due {
+font-size: 13px;
+margin-bottom: 15px;
+color: var(--text-light);
+}
+
+.requirement-actions {
+display: flex;
+gap: 10px;
+}
+
+.btn-sm {
+padding: 8px 15px;
+border-radius: 6px;
+font-size: 14px;
+cursor: pointer;
+transition: var(--transition);
+border: none;
+}
+
+.btn-primary {
+background: var(--primary-blue);
+color: white;
+}
+
+.btn-secondary {
+background: #e0e0e0;
+color: var(--text-dark);
+}
+
+.btn-success {
+background: #4caf50;
+color: white;
+}
+
+.btn-sm:hover {
+opacity: 0.9;
+transform: translateY(-2px);
+}
+
+/* NEW: Upload Modal */
+.modal {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.5);
+z-index: 1000;
+align-items: center;
+justify-content: center;
+}
+
+.modal.active {
+display: flex;
+}
+
+.modal-content {
+background: var(--white);
+border-radius: var(--border-radius);
+width: 90%;
+max-width: 500px;
+padding: 25px;
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 20px;
+}
+
+.modal-header h3 {
+color: var(--primary-blue);
+}
+
+.close-btn {
+background: none;
+border: none;
+font-size: 24px;
+cursor: pointer;
+color: var(--text-light);
+}
+
+.upload-area {
+border: 2px dashed #ddd;
+border-radius: 8px;
+padding: 30px;
+text-align: center;
+margin-bottom: 20px;
+cursor: pointer;
+transition: var(--transition);
+}
+
+.upload-area:hover {
+border-color: var(--accent-blue);
+background: rgba(66, 165, 245, 0.05);
+}
+
+.upload-area i {
+font-size: 48px;
+color: var(--primary-blue);
+margin-bottom: 15px;
+}
+
+.file-preview {
+margin-top: 15px;
+text-align: center;
+}
+
+.file-preview img {
+max-width: 100%;
+max-height: 200px;
+border-radius: 8px;
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.file-info {
+margin-top: 10px;
+font-size: 14px;
+color: var(--text-light);
+}
+
+/* NEW: Progress Bar */
+.progress-container {
+margin: 15px 0;
+}
+
+.progress-label {
+display: flex;
+justify-content: space-between;
+margin-bottom: 5px;
+font-size: 14px;
+}
+
+.progress-bar {
+height: 10px;
+background: #e0e0e0;
+border-radius: 5px;
+overflow: hidden;
+}
+
+.progress {
+height: 100%;
+background: var(--primary-blue);
+border-radius: 5px;
+transition: width 0.5s ease;
+}
+
+/* NEW: Notification Badge */
+.notification-badge {
+background: #f44336;
+color: white;
+border-radius: 50%;
+width: 20px;
+height: 20px;
+font-size: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-left: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+.dashboard {
+flex-direction: column;
+}
+
+.sidebar {
+width: 100%;
+padding: 15px;
+}
+
+.sidebar-nav ul {
+display: flex;
+overflow-x: auto;
+padding-bottom: 10px;
+}
+
+.sidebar-nav li {
+flex-shrink: 0;
+}
+
+.user-info {
+text-align: center;
+padding: 0 0 15px;
+}
+
+.payment-options {
+grid-template-columns: 1fr;
+}
+
+.requirements-grid {
+grid-template-columns: 1fr;
+}
+}
+</style>
+</head>
+<body>
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="container active">
+<div class="logo">
+<i class="fas fa-graduation-cap"></i>
+<h1>Student Portal</h1>
+</div>
+<form id="loginForm">
+<div class="form-group">
+<label for="loginStudentNumber">Student Number</label>
+<input type="text" id="loginStudentNumber" class="form-control" placeholder="Enter your student number" required>
+</div>
+<div class="form-group">
+<label for="loginPassword">Password</label>
+<input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+</div>
+<button type="submit" class="btn">Login</button>
+<p class="link-text">No account? <a href="#" onclick="goToSignup()">Sign Up</a></p>
+</form>
+</div>
+
+<!-- SIGNUP PAGE -->
+<div id="signupPage" class="container">
+<div class="logo">
+<i class="fas fa-user-plus"></i>
+<h1>Create Account</h1>
+</div>
+<form id="signupForm">
+<div class="form-group">
+<label for="signupStudentNumber">Student Number</label>
+<input type="text" id="signupStudentNumber" class="form-control" placeholder="Enter your student number" required>
+</div>
+<div class="form-group">
+<label for="signupName">Full Name</label>
+<input type="text" id="signupName" class="form-control" placeholder="Enter your full name" required>
+</div>
+<div class="form-group">
+<label for="signupCourse">Course</label>
+<input type="text" id="signupCourse" class="form-control" placeholder="Enter your course" required>
+</div>
+<div class="form-group">
+<label for="signupPassword">Password</label>
+<input type="password" id="signupPassword" class="form-control" placeholder="Create a password" required>
+</div>
+<button type="submit" class="btn">Sign Up</button>
+<p class="link-text">Already have an account? <a href="#" onclick="goToLogin()">Login</a></p>
+</form>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboardPage" class="container">
+<div class="dashboard">
+<!-- Sidebar -->
+<div class="sidebar">
+<div class="user-info">
+<div class="avatar">
+<i class="fas fa-user"></i>
+</div>
+<h3 id="sidebarName">Student Name</h3>
+<p id="sidebarCourse">Computer Science</p>
+</div>
+
+<div class="sidebar-nav">
+<ul>
+<li><a href="#" class="active" onclick="showSection('profile')"><i class="fas fa-user"></i> Profile</a></li>
+<li><a href="#" onclick="showSection('courses')"><i class="fas fa-book"></i> Courses</a></li>
+<li><a href="#" onclick="showSection('requirements')"><i class="fas fa-tasks"></i> Requirements
+<span class="notification-badge" id="requirementsBadge">2</span></a></li>
+<li><a href="#" onclick="showSection('ledger')"><i class="fas fa-file-invoice-dollar"></i> Ledger</a></li>
+<li><a href="#" onclick="showSection('announcements')"><i class="fas fa-bullhorn"></i> Announcements</a></li>
+<li><a href="#" onclick="showSection('calendar')"><i class="fas fa-calendar-alt"></i> Calendar</a></li>
+<li><a href="#" onclick="showSection('tuition')"><i class="fas fa-money-bill-wave"></i> Tuition</a></li>
+</ul>
+</div>
+
+<button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+</div>
+
+<!-- Content -->
+<div class="content">
+<!-- Profile -->
+<div id="profile" class="section active">
+<div class="section-header">
+<h2>Student Profile</h2>
+<p>View and manage your personal information</p>
+</div>
+
+<div class="card profile-card">
+<div class="profile-avatar">
+<i class="fas fa-user-graduate"></i>
+</div>
+<div class="profile-info">
+<p><b>Student Number:</b> <span id="profileNumber"></span></p>
+<p><b>Name:</b> <span id="profileName"></span></p>
+<p><b>Course:</b> <span id="profileCourse"></span></p>
+<p><b>Year Level:</b> 3rd Year</p>
+<p><b>Status:</b> Enrolled</p>
+</div>
+</div>
+
+<div class="progress-container">
+<div class="progress-label">
+<span>Requirements Completion</span>
+<span id="completionPercent">60%</span>
+</div>
+<div class="progress-bar">
+<div class="progress" id="completionProgress" style="width: 60%"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Academic Information</h3>
+<p>GPA: 3.75</p>
+<p>Credits Completed: 90</p>
+<p>Expected Graduation: May 2024</p>
+</div>
+</div>
+
+<!-- Courses -->
+<div id="courses" class="section">
+<div class="section-header">
+<h2>My Courses</h2>
+<p>Current semester courses and schedule</p>
+</div>
+
+<ul class="course-list">
+<li><i class="fas fa-laptop-code"></i> <b>IT 301 - Web Development</b> | Mon & Wed 9:00-10:30 AM | Prof. Johnson</li>
+<li><i class="fas fa-database"></i> <b>IT 302 - Database Systems</b> | Tue & Thu 11:00-12:30 PM | Prof. Smith</li>
+<li><i class="fas fa-network-wired"></i> <b>IT 303 - Networking</b> | Mon & Wed 2:00-3:30 PM | Prof. Williams</li>
+<li><i class="fas fa-cogs"></i> <b>IT 304 - Software Engineering</b> | Tue & Thu 1:00-2:30 PM | Prof. Davis</li>
+</ul>
+</div>
+
+<!-- NEW: Requirements Section -->
+<div id="requirements" class="section">
+<div class="section-header">
+<h2>My Requirements</h2>
+<p>Submit and track your academic requirements</p>
+</div>
+
+<div class="requirements-grid">
+<div class="requirement-card">
+<div class="requirement-header">
+<div class="requirement-title">Birth Certificate</div>
+<div class="requirement-status status-pending">Pending</div>
+</div>
+<div class="requirement-details">
+Please submit a clear scanned copy of your birth certificate (PNG, JPG, or PDF format).
+</div>
+<div class="requirement-due">
+<i class="far fa-calendar"></i> Due: October 30, 2023
+</div>
+<div class="requirement-actions">
+<button class="btn-sm btn-primary" onclick="openUploadModal('Birth Certificate')">
+<i class="fas fa-upload"></i> Upload
+</button>
+<button class="btn-sm btn-secondary" onclick="viewRequirement('Birth Certificate')">
+<i class="fas fa-eye"></i> View
+</button>
+</div>
+</div>
+
+<div class="requirement-card">
+<div class="requirement-header">
+<div class="requirement-title">Form 137</div>
+<div class="requirement-status status-complete">Complete</div>
+</div>
+<div class="requirement-details">
+High school transcript of records. Must be the original copy.
+</div>
+<div class="requirement-due">
+<i class="far fa-calendar"></i> Due: September 15, 2023
+</div>
+<div class="requirement-actions">
+<button class="btn-sm btn-success" disabled>
+<i class="fas fa-check"></i> Submitted
+</button>
+<button class="btn-sm btn-secondary" onclick="viewRequirement('Form 137')">
+<i class="fas fa-eye"></i> View
+</button>
+</div>
+</div>
+
+<div class="requirement-card">
+<div class="requirement-header">
+<div class="requirement-title">Good Moral Certificate</div>
+<div class="requirement-status status-overdue">Overdue</div>
+</div>
+<div class="requirement-details">
+Certificate of good moral character from your previous school.
+</div>
+<div class="requirement-due">
+<i class="far fa-calendar"></i> Due: September 10, 2023
+</div>
+<div class="requirement-actions">
+<button class="btn-sm btn-primary" onclick="openUploadModal('Good Moral Certificate')">
+<i class="fas fa-upload"></i> Upload
+</button>
+<button class="btn-sm btn-secondary" onclick="viewRequirement('Good Moral Certificate')">
+<i class="fas fa-eye"></i> View
+</button>
+</div>
+</div>
+
+<div class="requirement-card">
+<div class="requirement-header">
+<div class="requirement-title">Medical Certificate</div>
+<div class="requirement-status status-pending">Pending</div>
+</div>
+<div class="requirement-details">
+Medical clearance from the university clinic or any licensed physician.
+</div>
+<div class="requirement-due">
+<i class="far fa-calendar"></i> Due: November 15, 2023
+</div>
+<div class="requirement-actions">
+<button class="btn-sm btn-primary" onclick="openUploadModal('Medical Certificate')">
+<i class="fas fa-upload"></i> Upload
+</button>
+<button class="btn-sm btn-secondary" onclick="viewRequirement('Medical Certificate')">
+<i class="fas fa-eye"></i> View
+</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Ledger -->
+<div id="ledger" class="section">
+<div class="section-header">
+<h2>Financial Ledger</h2>
+<p>View your account balance and payment history</p>
+</div>
+
+<div class="card ledger-card">
+<div>
+<h3>Total Balance</h3>
+<div class="balance">₱ 25,000</div>
+</div>
+<div class="status unpaid">Unpaid</div>
+</div>
+
+<div class="card">
+<h3>Payment History</h3>
+<p>Last Payment: ₱ 5,000 on August 15, 2023</p>
+<p>Next Due Date: October 15, 2023</p>
+</div>
+</div>
+
+<!-- Announcements -->
+<div id="announcements" class="section">
+<div class="section-header">
+<h2>Announcements</h2>
+<p>Important updates from the administration</p>
+</div>
+
+<ul class="announcement-list">
+<li><i class="fas fa-exclamation-circle"></i> <b>Midterm Exams</b> - Midterm exams will begin next week. Please check your schedule.</li>
+<li><i class="fas fa-money-bill"></i> <b>Tuition Payment</b> - Deadline for tuition payment is October 15. Late payments will incur fees.</li>
+<li><i class="fas fa-calendar-day"></i> <b>Holiday Notice</b> - There will be no classes on October 30 in observance of the university holiday.</li>
+</ul>
+</div>
+
+<!-- Calendar -->
+<div id="calendar" class="section">
+<div class="section-header">
+<h2>Academic Calendar</h2>
+<p>Important dates and deadlines</p>
+</div>
+
+<ul class="calendar-list">
+<li><i class="fas fa-clipboard-check"></i> <b>October 10</b> - Programming Quiz in IT 301</li>
+<li><i class="fas fa-money-bill-wave"></i> <b>October 15</b> - Tuition Payment Deadline</li>
+<li><i class="fas fa-book"></i> <b>October 20</b> - Midterm Examinations Begin</li>
+<li><i class="fas fa-project-diagram"></i> <b>November 5</b> - Software Engineering Project Due</li>
+</ul>
+</div>
+
+<!-- Tuition -->
+<div id="tuition" class="section">
+<div class="section-header">
+<h2>Tuition Payment</h2>
+<p>Select a payment option for your tuition</p>
+</div>
+
+<div class="payment-options">
+<div class="payment-option">
+<i class="fas fa-money-bill"></i>
+<h3>Full Payment</h3>
+<div class="amount">₱ 25,000</div>
+<p>Pay the full amount and get 5% discount</p>
+</div>
+
+<div class="payment-option">
+<i class="fas fa-credit-card"></i>
+<h3>Installment Plan</h3>
+<div class="amount">₱ 5,000 × 5</div>
+<p>Pay in 5 monthly installments</p>
+</div>
+</div>
+
+<div class="card">
+<h3>Payment Instructions</h3>
+<p>1. Select your preferred payment method</p>
+<p>2. You will be redirected to the payment gateway</p>
+<p>3. Complete the payment process</p>
+<p>4. Save your payment confirmation</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- NEW: Upload Modal -->
+<div id="uploadModal" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3 id="modalTitle">Upload Requirement</h3>
+<button class="close-btn" onclick="closeUploadModal()">&times;</button>
+</div>
+
+<div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+<i class="fas fa-cloud-upload-alt"></i>
+<h4>Click to Upload File</h4>
+<p>Supported formats: PNG, JPG, PDF (Max: 5MB)</p>
+<input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.pdf" style="display: none;">
+</div>
+
+<div class="file-preview" id="filePreview">
+<!-- Preview will be shown here -->
+</div>
+
+<div class="form-group">
+<label for="fileDescription">File Description (Optional)</label>
+<input type="text" id="fileDescription" class="form-control" placeholder="Add a description for this file">
+</div>
+
+<button class="btn" id="submitUpload" onclick="submitRequirement()" disabled>
+<i class="fas fa-paper-plane"></i> Submit Requirement
+</button>
+</div>
+</div>
+
+<script>
+/* ===== JAVASCRIPT ===== */
+
+const loginPage = document.getElementById("loginPage");
+const signupPage = document.getElementById("signupPage");
+const dashboardPage = document.getElementById("dashboardPage");
+const uploadModal = document.getElementById("uploadModal");
+
+const loginForm = document.getElementById("loginForm");
+const signupForm = document.getElementById("signupForm");
+
+const profileNumber = document.getElementById("profileNumber");
+const profileName = document.getElementById("profileName");
+const profileCourse = document.getElementById("profileCourse");
+const sidebarName = document.getElementById("sidebarName");
+const sidebarCourse = document.getElementById("sidebarCourse");
+
+let currentRequirement = '';
+let uploadedFile = null;
+
+// === Navigation between login & signup ===
+function goToSignup(){
+loginPage.classList.remove("active");
+signupPage.classList.add("active");
+}
+
+function goToLogin(){
+signupPage.classList.remove("active");
+loginPage.classList.add("active");
+}
+
+// === Signup Function ===
+signupForm.addEventListener("submit", function(e){
+e.preventDefault();
+const studentNumber = document.getElementById("signupStudentNumber").value;
+const name = document.getElementById("signupName").value;
+const course = document.getElementById("signupCourse").value;
+const password = document.getElementById("signupPassword").value;
+
+// Save to localStorage
+let accounts = JSON.parse(localStorage.getItem("accounts")) || [];
+const exists = accounts.find(acc => acc.studentNumber === studentNumber);
+
+if(exists){
+alert("⚠️ Account already exists!");
+} else {
+accounts.push({ studentNumber, name, course, password });
+localStorage.setItem("accounts", JSON.stringify(accounts));
+alert("✅ Account created successfully!");
+goToLogin();
+}
+});
+
+// === Login Function ===
+loginForm.addEventListener("submit", function(e){
+e.preventDefault();
+const studentNumber = document.getElementById("loginStudentNumber").value;
+const password = document.getElementById("loginPassword").value;
+
+let accounts = JSON.parse(localStorage.getItem("accounts")) || [];
+const account = accounts.find(acc => acc.studentNumber === studentNumber && acc.password === password);
+
+if(account){
+profileNumber.textContent = account.studentNumber;
+profileName.textContent = account.name;
+profileCourse.textContent = account.course;
+sidebarName.textContent = account.name;
+sidebarCourse.textContent = account.course;
+
+loginPage.classList.remove("active");
+dashboardPage.classList.add("active");
+} else {
+alert("❌ Invalid Student Number or Password!");
+}
+});
+
+// === Show section ===
+function showSection(sectionId){
+// Hide all sections
+document.querySelectorAll(".section").forEach(sec => {
+sec.classList.remove("active");
+});
+
+// Remove active class from all nav links
+document.querySelectorAll(".sidebar-nav a").forEach(link => {
+link.classList.remove("active");
+});
+
+// Show selected section and activate corresponding nav link
+document.getElementById(sectionId).classList.add("active");
+event.target.classList.add("active");
+}
+
+// === Logout ===
+function logout(){
+dashboardPage.classList.remove("active");
+loginPage.classList.add("active");
+loginForm.reset();
+
+// Reset active nav link to Profile
+document.querySelectorAll(".sidebar-nav a").forEach(link => {
+link.classList.remove("active");
+});
+document.querySelector('.sidebar-nav a[onclick="showSection(\'profile\')"]').classList.add("active");
+}
+
+// === NEW: Requirements Functions ===
+
+// Open upload modal
+function openUploadModal(requirementName) {
+currentRequirement = requirementName;
+document.getElementById('modalTitle').textContent = `Upload ${requirementName}`;
+document.getElementById('filePreview').innerHTML = '';
+document.getElementById('fileDescription').value = '';
+document.getElementById('submitUpload').disabled = true;
+uploadedFile = null;
+
+uploadModal.classList.add('active');
+}
+
+// Close upload modal
+function closeUploadModal() {
+uploadModal.classList.remove('active');
+}
+
+// Handle file selection
+document.getElementById('fileInput').addEventListener('change', function(e) {
+const file = e.target.files[0];
+if (file) {
+uploadedFile = file;
+
+// Check file size (max 5MB)
+if (file.size > 5 * 1024 * 1024) {
+alert('File is too large. Maximum size is 5MB.');
+return;
+}
+
+// Display file preview
+const preview = document.getElementById('filePreview');
+preview.innerHTML = '';
+
+if (file.type.startsWith('image/')) {
+const reader = new FileReader();
+reader.onload = function(e) {
+preview.innerHTML = `
+<img src="${e.target.result}" alt="File Preview">
+<div class="file-info">
+<strong>${file.name}</strong> (${(file.size / 1024).toFixed(2)} KB)
+</div>
+`;
+};
+reader.readAsDataURL(file);
+} else {
+preview.innerHTML = `
+<div class="file-info">
+<i class="fas fa-file" style="font-size: 48px; color: var(--primary-blue);"></i>
+<div><strong>${file.name}</strong> (${(file.size / 1024).toFixed(2)} KB)</div>
+</div>
+`;
+}
+
+document.getElementById('submitUpload').disabled = false;
+}
+});
+
+// Submit requirement
+function submitRequirement() {
+if (!uploadedFile) {
+alert('Please select a file to upload.');
+return;
+}
+
+// In a real application, you would send the file to a server here
+// For this demo, we'll just simulate the upload
+
+const description = document.getElementById('fileDescription').value || 'No description provided';
+
+// Show success message
+alert(`✅ ${currentRequirement} successfully uploaded!\n\nFile: ${uploadedFile.name}\nDescription: ${description}`);
+
+// Update the requirement status in the UI
+const requirementCards = document.querySelectorAll('.requirement-card');
+requirementCards.forEach(card => {
+const title = card.querySelector('.requirement-title').textContent;
+if (title === currentRequirement) {
+const status = card.querySelector('.requirement-status');
+status.textContent = 'Complete';
+status.className = 'requirement-status status-complete';
+
+const button = card.querySelector('.btn-primary');
+if (button) {
+button.innerHTML = '<i class="fas fa-check"></i> Submitted';
+button.className = 'btn-sm btn-success';
+button.disabled = true;
+}
+}
+});
+
+// Update progress
+updateRequirementsProgress();
+
+// Close modal
+closeUploadModal();
+}
+
+// View requirement (simulated)
+function viewRequirement(requirementName) {
+alert(`Viewing ${requirementName}\n\nIn a real application, this would open the submitted file.`);
+}
+
+// Update requirements progress
+function updateRequirementsProgress() {
+const totalRequirements = document.querySelectorAll('.requirement-card').length;
+const completedRequirements = document.querySelectorAll('.status-complete').length;
+const progressPercent = Math.round((completedRequirements / totalRequirements) * 100);
+
+document.getElementById('completionPercent').textContent = `${progressPercent}%`;
+document.getElementById('completionProgress').style.width = `${progressPercent}%`;
+
+// Update notification badge
+const pendingRequirements = totalRequirements - completedRequirements;
+const badge = document.getElementById('requirementsBadge');
+badge.textContent = pendingRequirements;
+
+if (pendingRequirements === 0) {
+badge.style.display = 'none';
+} else {
+badge.style.display = 'flex';
+}
+}
+
+// Initialize progress on page load
+document.addEventListener('DOMContentLoaded', function() {
+updateRequirementsProgress();
+});
+</script>
+</body>
+</html>
